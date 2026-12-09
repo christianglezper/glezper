@@ -1,0 +1,1 @@
+(()=>{const e=new URLSearchParams(location.search).get("topic"),t=document.querySelector('#contact-form select[name="topic"]');t&&e&&Array.from(t.options).some(t=>t.value===e)&&(t.value=e)})()

@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import worker from "./publisher-worker.mjs";
+const endpoint="https://media.glezper.com/api/inquiries";
+const good={site:"consultancy",lang:"en",topic:"mba",name:"QA",email:"test@example.invalid",organization:"Fixture",message:"Local test only",consent:"yes",website_check:""};
+const req=(f,origin="https://glezper.com")=>new Request(endpoint,{method:"POST",headers:{"Origin":origin,"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(f)});
+const fixture=(ok=true)=>{let rows=[];return {rows,FORM_LIMIT:{limit:async()=>({success:ok})},INQUIRIES:{prepare:q=>({bind:(...v)=>({run:async()=>{rows.push(v);return {success:true}}})})}}};
+test("valid EN consultant and ES publisher receipts follow a durable write",async()=>{for(const publisher of [false,true]){let env=fixture();const f=publisher?{...good,site:"publisher",lang:"es",topic:"valor"}:good;const r=await worker.fetch(req(f,publisher?"https://media.glezper.com":"https://glezper.com"),env);assert.equal(r.status,201);assert.equal(env.rows.length,1);assert.equal(env.rows[0].at(-1),f.message);assert.match(await r.text(),publisher?/Recibimos tu consulta/:/We received your inquiry/)}});
+test("bad inputs, sources and rates never persist",async()=>{for(const [f,o,s] of [[{...good,consent:""},"https://glezper.com",422],[{...good,topic:"other-site"},"https://glezper.com",422],[good,"https://example.invalid",403],[{...good,website_check:"robot"},"https://glezper.com",400],[{...good,email:"invalid"},"https://glezper.com",422],[{...good,message:"a".repeat(23000)},"https://glezper.com",400]]){let env=fixture();assert.equal((await worker.fetch(req(f,o),env)).status,s);assert.equal(env.rows.length,0)}assert.equal((await worker.fetch(req(good),fixture(false))).status,429)});
+test("database errors are not success receipts",async()=>{const env=fixture();env.INQUIRIES.prepare=()=>{throw new Error("test")};assert.equal((await worker.fetch(req(good),env)).status,503)});
+test("no public read endpoint or source access",async()=>{assert.equal((await worker.fetch(new Request(endpoint),{})).status,405);assert.equal((await worker.fetch(new Request("https://media.glezper.com/ops/inquiries.sql"),{})).status,404)});

@@ -1,28 +1,52 @@
 ---
-title: "Hecho para quienes hacen negocios."
-description: "Glezper reúne estrategia, creatividad y visión comercial en Puerto Rico."
-translationKey: home
-editorialStatus: "Traducción provisional; pendiente de revisión por Christian."
-eyebrow: "Comunicación · Presencia · Impacto."
-cta: "Hablemos"
-divisionsLabel: "Tres áreas. Una visión conectada."
-contactHeading: "Construyamos algo que se haga notar."
-contactText: "Cuéntanos dónde estás, adónde quieres llegar y qué necesitas para dar el próximo paso."
-divisions:
-  - title: "Glezper 360°"
-    tagline: "Estrategia con propósito."
-    text: "Relaciones públicas, comunicación estratégica, mensajes de marca, redacción publicitaria, presencia digital y comunicación de crisis, según lo que tu organización realmente necesita."
-    detail: "Media Budget Allocation ayuda a determinar dónde y cómo invertir tu presupuesto publicitario entre televisión, publicidad exterior, radio, medios digitales, prensa y otros canales, según tus objetivos, públicos y recursos disponibles."
-    page: "/360"
-  - title: "Glezper Media"
-    tagline: "Que te vean. Que te escuchen. Que te recuerden."
-    text: "Marcas de medios creadas para públicos específicos de Puerto Rico, con identidades editoriales definidas, contenido relevante y oportunidades de conexión para las marcas."
-    page: "/media"
-  - title: "Glezper Business"
-    tagline: "Las ideas necesitan infraestructura."
-    text: "Soluciones para fortalecer las operaciones y apoyar el crecimiento de las empresas, incluido el acceso a capital comercial para negocios que cualifiquen."
-    page: "/business"
+title: "Comunicaciones y publicidad para negocios y agencias en Puerto Rico"
+description: "Glezper 360° es una consultoría independiente en Ponce. Define tu mensaje, selecciona los medios y planifica tu inversión publicitaria en Puerto Rico."
+translationKey: "_index"
+eyebrow: "Glezper 360° · Ponce, Puerto Rico"
+lead: "Te ayudamos a decidir qué decir, a quién y dónde conviene invertir en pauta. Desde Ponce combinamos criterio independiente con la colaboración de medios y especialistas de toda la isla."
+actions: [{"to":"/business","label":"Para mi negocio"},{"to":"/agencies","label":"Para mi agencia"}]
+directory: [{"to":"/services/strategy","title":"Comunicaciones estratégicas","text":"Define qué necesita saber cada público y dale a tu equipo una guía común para comunicarlo."},{"to":"/services/copywriting","title":"Redacción publicitaria y contenido","text":"Dale forma a tu mensaje según quién lo recibe, dónde lo verá y qué decisión quieres facilitar."},{"to":"/services/media-planning","title":"Planificación y compra de medios","text":"Decide cómo distribuir tu inversión publicitaria con Media Budget Allocation (MBA)."},{"to":"/services/advertising","title":"Publicidad y soluciones de medios","text":"Compara opciones en pantalla, en la calle, en radio o en prensa antes de solicitar disponibilidad."}]
+pathways: [{"to":"/business","label":"Para negocios","title":"Quiero que más gente conozca mi negocio.","text":"Necesito aclarar mi mensaje, preparar un lanzamiento o pautar sin salirme del presupuesto.","cta":"Hablemos de tu negocio"},{"to":"/agencies","label":"Para agencias","title":"Estoy planificando para un cliente.","text":"Busco inventario regional, un kit de medios o una cotización que complemente mi plan.","cta":"Solicita información de medios"}]
 ---
-Glezper es una consultoría de comunicación integrada y negocios con base en Puerto Rico.
 
-Reunimos estrategia, creatividad y visión comercial para ayudar a las empresas a comunicarse mejor, conectar con los públicos adecuados y explorar nuevas oportunidades de crecimiento.
+## Cómo podemos ayudarte
+
+{{< directory >}}
+
+<section class="g-feature">
+
+<p class="kicker">Glezper × Concepta Ad Group</p>
+
+## Los medios de Puerto Rico, más cerca de las PYMES.
+
+Un comercio de barrio no tiene que pautar en toda la isla para darse a conocer. Con Concepta podemos comparar una parada de guaguas en la ruta de sus clientes, una integración en televisión o un paquete de prensa y digital con un mismo presupuesto.
+
+{{< action to="/concepta" label="Explora opciones de pauta" >}}
+
+</section>
+
+## ¿Qué te trae por aquí?
+
+{{< pathways >}}
+
+<section class="g-note">
+
+### Cuando el proyecto requiere un especialista
+
+Podemos coordinar una página de aterrizaje, contenido para redes o un sistema de seguimiento con proveedores especializados. Antes de comenzar, sabrás quién se encarga de cada parte.
+
+</section>
+
+### Conoce a Christian González Pérez
+
+Consultor independiente de medios en Ponce, Christian aplica su experiencia en medición de audiencias en Nielsen IBOPE a una pregunta que determina cómo pautar: ¿a quién necesitas llegar de verdad?
+
+> Mi negocio es ayudar a otros negocios.
+
+{{< action to="/about" label="Conoce al fundador" alt="1" >}} {{< action to="https://christian.glezper.com/" label="Ver el portafolio de Christian" alt="1" >}}
+
+## ¿Qué debe lograr tu próxima campaña?
+
+Cuéntanos a qué público quieres llegar, en qué mercado y con qué objetivo. Por ahí empezamos.
+
+{{< action to="/contact" label="Hablemos" >}}

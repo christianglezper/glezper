@@ -1,1 +1,5 @@
-(function(){const forms=document.querySelectorAll('.contact-form form');forms.forEach(form=>form.addEventListener('submit',function(e){if(form.dataset.deliveryEnabled!=='true'){e.preventDefault();return;}if(!form.reportValidity()){e.preventDefault();return;}const b=form.querySelector('button');b.disabled=true;}));})();
+(() => {
+  const topic = new URLSearchParams(location.search).get("topic");
+  const select = document.querySelector('#contact-form select[name="topic"]');
+  if (select && topic && Array.from(select.options).some(option => option.value === topic)) select.value = topic;
+})();

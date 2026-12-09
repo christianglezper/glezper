@@ -1,0 +1,8 @@
+{{ $m := eq site.Params.brand "publisher" }}{{ $es := eq site.Language.Lang "es" }}
+<div class="g-site {{ if $m }}press{{ end }}">
+<section class="g-hero {{ if $m }}g-press-hero{{ end }}">
+<div><p class="kicker">{{ .Params.eyebrow }}</p><h1>{{ .Title }}</h1><p class="g-lead">{{ .Params.lead }}</p>
+<div class="acts">{{ range $i,$a := .Params.actions }}{{ with site.GetPage $a.to }}<a class="g-btn {{ if $i }}alt{{ end }}" href="{{ .RelPermalink }}">{{ $a.label }}</a>{{ end }}{{ end }}</div></div>
+{{ if $m }}<aside class="g-edition"><span>{{ if $es }}Nuestras cabeceras{{ else }}Our mastheads{{ end }}</span><a href="{{ (site.GetPage "/valor").RelPermalink }}"><img src="/visuals/valor.webp" alt="Valor" width="2048" height="682"></a><a href="{{ (site.GetPage "/agaynda").RelPermalink }}"><img src="/visuals/agaynda.webp" alt="Agaynda" width="2048" height="682"></a></aside>
+{{ else }}<figure class="g-poster"><img src="/visuals/en-el-feed.webp" width="1024" height="1536" fetchpriority="high" alt="{{ if $es }}Campaña de Glezper: «¿Tu marca se pierde en el feed? Aquí, tu marca se encuentra».{{ else }}Glezper campaign: “Does your brand get lost in the feed? Here, your brand gets found.”{{ end }}"><figcaption>{{ if $es }}Una campaña de Glezper{{ else }}A Glezper campaign{{ end }}</figcaption></figure>{{ end }}
+</section>{{ .Content }}</div>

@@ -1,14 +1,12 @@
 ---
-title: "Gracias por contactarnos."
-description: "Próximos pasos para tu consulta con Glezper Business."
-translationKey: thanks
-robots: "noindex, nofollow"
-build:
-  list: never
+title: "Tu consulta"
+description: "¿Tienes alguna pregunta sobre un mensaje que ya enviaste a Glezper 360°?"
+translationKey: "thanks"
+robots: "noindex, follow"
+excludeFromSearch: true
+lead: "¿Tienes alguna pregunta sobre un mensaje que ya enviaste a Glezper 360°?"
 ---
 
-Glezper revisará tu consulta y te contactará por el correo electrónico que compartiste. Cualquier posible referido se conversará contigo primero.
+Para añadir un detalle, [escríbele a Christian](mailto:christianglezper@gmail.com). Si vas a iniciar una conversación, usa la página de contacto.
 
-Si necesitas añadir algo, escribe a [christianglezper@gmail.com](mailto:christianglezper@gmail.com).
-
-[Volver a Glezper Business]({{< ref "business" >}})
+{{< action to="/contact" label="Volver a contacto" >}}

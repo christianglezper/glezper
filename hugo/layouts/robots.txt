@@ -1,0 +1,6 @@
+User-agent: *
+{{ if eq site.Params.brand "consultancy" }}Disallow: /publisher-dist/
+Disallow: /hugo/
+Disallow: /ops/
+{{ end }}Disallow: /api/
+Sitemap: {{ "sitemap.xml" | absURL }}

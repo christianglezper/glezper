@@ -1,0 +1,5 @@
+{{ $es := eq site.Language.Lang "es" }}{{ $media := eq site.Params.brand "publisher" }}
+<div class="g-footer"><div><b>{{ site.Title }}</b><span>{{ if $media }}{{ if $es }}Una editorial de Puerto Rico.{{ else }}An independent Puerto Rican publisher.{{ end }}{{ else }}Ponce, Puerto Rico · {{ if $es }}Comunicaciones integradas{{ else }}Integrated communications{{ end }}{{ end }}</span></div>
+<nav aria-label="{{ if $es }}Enlaces del pie de página{{ else }}Footer links{{ end }}"><a href="{{ (site.GetPage "/contact").RelPermalink }}">{{ if $es }}Contacto{{ else }}Contact{{ end }}</a>
+{{ if $media }}<a href="https://glezper.com/{{ if $es }}es/{{ end }}">Glezper 360°</a>{{ else }}<a href="https://media.glezper.com/{{ if $es }}es/{{ end }}">Glezper Media</a><a href="https://christian.glezper.com/">{{ if $es }}Portafolio de Christian{{ else }}Christian’s portfolio{{ end }}</a>{{ end }}
+</nav></div>
