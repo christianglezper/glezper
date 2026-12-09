@@ -24,8 +24,10 @@ We can help with visibility, a clearer message, a launch, a media strategy or sp
 
 <section class="g-note">
 
-### Looking for an earlier business referral?
+### Need more working capital?
 
-The [existing commercial funding referral]({{< relref "/referrals" >}}) is still available separately.
+Eligible businesses can explore financing for inventory, equipment, advertising and day-to-day expenses.
+
+{{< action to="/referrals" label="See financing options" alt="1" >}}
 
 </section>

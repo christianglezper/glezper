@@ -78,7 +78,7 @@ buildFuture = false
     weight = 60
 [params]
   brand = 'consultancy'
-  contactEmail = 'christianglezper@gmail.com'
+  contactEmail = 'info@glezper.com'
   inquiryEndpoint = 'https://media.glezper.com/api/inquiries'
   images = ['/visuals/glezper-gold.png']
   colorScheme = 'avocado'

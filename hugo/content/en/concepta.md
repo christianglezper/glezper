@@ -6,6 +6,8 @@ eyebrow: "Advertising collaboration"
 lead: "Making media exposure more accessible to small and medium-sized businesses in Puerto Rico."
 ---
 
+{{< media-scene alt="Illustration of outdoor and screen advertising formats" caption="Illustrative formats; ask about availability by municipality, dates and outlet." >}}
+
 ## Start with the customers you want to reach
 
 A store serving three municipalities may be better off concentrating its budget along one route than buying island-wide exposure. Through our collaboration with Concepta Ad Group, we help small and medium-sized businesses compare established media, request availability and build a campaign around what they can invest.

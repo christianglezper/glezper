@@ -8,6 +8,10 @@ lead: "Two Puerto Rican digital publications with distinct audiences. Explore th
 
 {{< directory >}}
 
+## A look at what we publish
+
+{{< editorial-shelf >}}
+
 **For readers:** choose a title to learn what its editors cover and find its website. **For advertisers and agencies:** start with the audience, not a combined reach estimate. We can discuss one title or a proposal that respects the identity of both.
 
 {{< action to="/advertise" label="Work with the publications" >}}

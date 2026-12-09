@@ -22,3 +22,24 @@ html body{max-width:88rem;background:var(--paper);color:var(--ink);padding-inlin
 @media(max-width:65rem){.g-desktop{display:none}.g-mobile{display:block}.g-mobile .md\:hidden{display:flex}}
 @media(max-width:44rem){.g-hero{grid-template-columns:1fr;gap:1.6rem;padding-block:2.8rem}.g-poster{justify-self:start;width:min(65vw,15rem)}.g-directory,.g-paths,.g-fields{grid-template-columns:1fr}.g-paths article+article{border-left:0;border-top:1px solid var(--line);padding-left:0}.g-edition{width:100%}.g-edition a{min-height:4.6rem}.g-edition img{max-width:10rem}.g-mast{min-height:4.6rem}.g-story-head h1{font-size:clamp(2.45rem,11vw,3.1rem)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+.g-founder-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.4rem,5vw,5rem);align-items:center;margin:clamp(2.4rem,6vw,5.5rem) 0}
+.g-founder-split h2,.g-founder-split h3{margin-top:0}
+.g-scene{margin:1.6rem 0;width:100%;max-width:42rem}
+.g-founder-split .g-scene{margin:0}
+.g-scene svg{display:block;width:100%;height:auto}
+.g-scene figcaption{font-size:.87rem;color:var(--soft);margin-top:.6rem}
+.g-founder-photo{margin:0;max-width:23rem;border-radius:.5rem;background:var(--panel);overflow:hidden}
+.g-founder-photo img{width:100%;height:auto;display:block}
+.g-shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin-block:1.25rem 2.6rem}
+.g-clipping{border:1px solid var(--line);background:var(--card);overflow:hidden;border-radius:.45rem}
+.g-cover{display:flex;flex-direction:column;align-items:flex-start;gap:.75rem;padding:1.45rem;color:#193a2f;background:#e7eee5;min-height:14rem;border-bottom:3px solid #537463}
+.g-clipping.agaynda .g-cover{background:#fae5ed;color:#57152d;border-color:#e00052}
+.g-cover img{width:8.5rem;height:auto;display:block}
+.g-cover span{margin-top:auto;font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:.8rem}
+.g-site .g-cover h3{color:inherit;margin:0;font-family:Georgia,serif;font-size:clamp(1.32rem,2.6vw,2.1rem);max-width:28ch}
+.g-cover h3 a,.g-body .g-cover h3 a{color:inherit;text-decoration:none}
+.g-cover h3 a:hover{text-decoration:underline}
+.g-clip-text{padding:1rem 1.45rem 1.35rem}
+.g-clip-text p{margin-bottom:.6rem}
+.g-clip-text a{color:var(--gold);font-weight:650;text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:44rem){.g-founder-split,.g-shelf{grid-template-columns:1fr}.g-founder-photo{max-width:13rem}.g-cover{min-height:11rem}}

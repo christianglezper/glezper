@@ -7,4 +7,4 @@ excludeFromSearch: true
 lead: "Need to send a follow-up to a commercial inquiry?"
 ---
 
-[Email Christian](mailto:christianglezper@gmail.com) or [return to commercial inquiries]({{< relref "/contact" >}}).
+[Email Christian](mailto:info@glezper.com) or [return to commercial inquiries]({{< relref "/contact" >}}).

@@ -6,6 +6,8 @@ eyebrow: "Colaboración comercial"
 lead: "Más acceso a los medios de Puerto Rico para las pequeñas y medianas empresas."
 ---
 
+{{< media-scene alt="Ilustración de formatos publicitarios en la calle y en pantalla" caption="Ejemplos de formatos; consulta disponibilidad por municipio, fechas y medio." >}}
+
 ## Empieza por la clientela a la que quieres llegar
 
 A un comercio que atiende tres municipios puede convenirle concentrar su inversión en una ruta en vez de pautar para toda la isla. Nuestra colaboración con Concepta Ad Group ayuda a las PYMES a comparar medios establecidos, consultar disponibilidad y armar una campaña que responda a su presupuesto.

@@ -7,4 +7,4 @@ excludeFromSearch: true
 lead: "¿Necesitas darle seguimiento a una consulta comercial?"
 ---
 
-[Escríbele a Christian](mailto:christianglezper@gmail.com) o [regresa a consultas comerciales]({{< relref "/contact" >}}).
+[Escríbele a Christian](mailto:info@glezper.com) o [regresa a consultas comerciales]({{< relref "/contact" >}}).

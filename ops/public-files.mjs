@@ -7,7 +7,7 @@ export default [
   "/android-chrome-512x512.png",
   "/apple-touch-icon.png",
   "/contact/index.html",
-  "/css/main.bundle.min.997aa1afaee20d1540d1a974a5146a098a345595d5043ea862c679e7d670da4ded9041c4114c02053659998e3264addcc49b0c5c9022d50a63cb5a97e0fabce0.css",
+  "/css/main.bundle.min.aaf72580d3d00673e25d7fcc20e09322fe730336349926aa838a69ae803aa5fe48720e27bc9d49d360257cf1ff812b8e95ad0daed1f871311a41abedbab9fc66.css",
   "/en/index.html",
   "/en/sitemap.xml",
   "/es/404.html",
