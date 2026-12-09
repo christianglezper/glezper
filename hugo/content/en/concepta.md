@@ -6,7 +6,7 @@ eyebrow: "Advertising collaboration"
 lead: "Making media exposure more accessible to small and medium-sized businesses in Puerto Rico."
 ---
 
-{{< media-scene alt="Illustration of outdoor and screen advertising formats" caption="Illustrative formats; ask about availability by municipality, dates and outlet." >}}
+{{< concepta-hero >}}
 
 ## Start with the customers you want to reach
 
@@ -32,5 +32,7 @@ Explore social media management, paid campaigns on Meta, Google and TikTok, shor
 Share the municipalities, timing, audience and budget range. We confirm inventory, production requirements and terms with the provider before proposing a placement. A format listed here isn’t a promise of availability.
 
 Concepta is one part of our growing commercial network. Where another provider better fits the brief, we’ll explain the alternative rather than fit the brief to a package.
+
+{{< concepta-bio >}}
 
 {{< action to="/contact" topic="concepta" label="Request a Concepta proposal" >}}

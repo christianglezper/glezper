@@ -1,0 +1,36 @@
+{{ $es := eq site.Language.Lang "es" }}
+{{ $contact := (site.GetPage "/contact").RelPermalink }}
+<section class="concepta-campaign" aria-label="{{ if $es }}Publicidad multimedia{{ else }}Multimedia advertising{{ end }}">
+<div>
+<p class="concepta-kicker">{{ if $es }}Publicidad multimedia para las PYMES de Puerto Rico{{ else }}Multimedia advertising for Puerto Rico’s small businesses{{ end }}</p>
+<h2>{{ if $es }}Que te vean en la ruta de tus clientes.{{ else }}Get seen where your customers go.{{ end }}</h2>
+<p>{{ if $es }}Vallas, televisión, prensa, pantallas en interiores y pauta digital. Un solo contacto para comparar formatos y escoger dónde te conviene pautar.{{ else }}Billboards, television, print, indoor screens and digital advertising. One point of contact to compare formats and decide where it makes sense to advertise.{{ end }}</p>
+<div class="acts"><a href="{{ $contact }}?topic=concepta#contact-form" class="g-btn">{{ if $es }}Arma tu plan de medios{{ else }}Build your media plan{{ end }}</a><a href="#christian-concepta" class="g-btn alt">{{ if $es }}Conoce a tu asesor{{ else }}Meet your advisor{{ end }}</a></div>
+<ul aria-label="{{ if $es }}Medios{{ else }}Media formats{{ end }}"><li>{{ if $es }}Vallas{{ else }}Billboards{{ end }}</li><li>{{ if $es }}Televisión{{ else }}Television{{ end }}</li><li>{{ if $es }}Prensa{{ else }}Print{{ end }}</li><li>{{ if $es }}Pantallas en interiores{{ else }}Indoor screens{{ end }}</li><li>{{ if $es }}Digital{{ else }}Digital{{ end }}</li></ul>
+</div>
+<div class="concepta-billboard">
+<div><span>{{ if $es }}Ejemplo de pauta{{ else }}Sample placement{{ end }}</span><strong>{{ if $es }}<mark>Tu tienda</mark><br>aquí.{{ else }}<mark>Your store</mark><br>here.{{ end }}</strong><p>{{ if $es }}En los municipios y las rutas que recorre tu clientela.{{ else }}In the towns and along the routes your customers travel.{{ end }}</p></div>
+</div>
+</section>
+<style>
+.concepta-campaign{display:grid;grid-template-columns:1fr .85fr;align-items:center;gap:clamp(1.3rem,5vw,4.2rem);padding:clamp(1.5rem,5vw,4rem);margin:1.25rem 0 3rem;background:#ffdc17;color:#15130d;border-radius:.35rem;overflow:hidden}
+.g-site .concepta-campaign h2{font-size:clamp(2.15rem,5vw,4.2rem);line-height:1.02;letter-spacing:-.045em;margin:.65rem 0 1.2rem;color:#15130d}
+.concepta-kicker{font-size:.83rem;font-weight:750;letter-spacing:.1em;text-transform:uppercase}
+.concepta-campaign .g-btn{background:#15130d;color:#fff5c6;border-color:#15130d}
+.concepta-campaign .g-btn.alt{background:transparent;color:#15130d}
+.concepta-campaign .g-btn:hover{background:#fff5c6;color:#15130d}
+.concepta-campaign a:focus-visible{outline:3px solid #15130d}
+.concepta-campaign ul{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.4rem;padding:0;list-style:none}
+.concepta-campaign li{font-size:.8rem;font-weight:700;padding:.2rem .5rem;border:1px solid}
+.concepta-billboard{border:clamp(.4rem,1vw,.7rem) solid #15130d;background:#fffdf4;position:relative;padding:clamp(1rem,2.4vw,2.3rem);margin-bottom:2.2rem}
+.concepta-billboard:after{content:"";position:absolute;top:100%;left:19%;width:62%;height:2.5rem;border-inline:.8rem solid #15130d}
+.concepta-billboard span,.concepta-billboard mark{background:#ffdc17;color:#15130d;padding:.15em .3em}
+.concepta-billboard span{font-weight:750;text-transform:uppercase;font-size:.73rem;letter-spacing:.1em}
+.concepta-billboard strong{display:block;font-size:clamp(1.65rem,3vw,3rem);line-height:1.13;margin:1rem 0}
+.concepta-billboard p{font-size:.9rem}
+.concepta-advisor{grid-template-columns:minmax(0,15rem) minmax(0,1fr);scroll-margin-top:2rem}
+.g-site .concepta-advisor h2{margin:.35rem 0 .8rem}
+.concepta-portrait{width:100%;max-width:15rem;aspect-ratio:1;position:relative;overflow:hidden;margin:0;border-radius:.4rem}
+.concepta-portrait img{position:absolute;width:288.18%;height:auto;max-width:none;left:-7.77%;top:-7.1%}
+@media(max-width:48rem){.concepta-campaign,.concepta-advisor{grid-template-columns:1fr}.concepta-billboard{max-width:24rem}.concepta-portrait{max-width:11rem}}
+</style>
