@@ -55,7 +55,11 @@ for idx,(host,root) in enumerate(sites.items()):
                 assert not p.select("button",type="submit")[0].get("disabled"),base
                 assert p.select("textarea",name="message") and p.select("input",name="consent"),base
             if not(idx==0 and route=="about"):
-                assert not re.search(r'public relations|relaciones p[uú]blicas',s,re.I),base
+                copy=s
+                if idx==0 and route=="concepta":
+                    # A named academic degree is not an advertised practice.
+                    copy=copy.replace("Public Relations and Integrated Communications","").replace("Relaciones Públicas y Comunicaciones Integradas","")
+                assert not re.search(r'public relations|relaciones p[uú]blicas',copy,re.I),base
             assert not re.search(r'mediavision|1,750|1.750|1750 consulting|three practices|tres pr[aá]cticas',s,re.I),base
             checks+=1
         index=json.loads((root/lang/"index.json").read_text())

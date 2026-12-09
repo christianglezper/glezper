@@ -6,7 +6,7 @@ eyebrow: "Colaboración comercial"
 lead: "Más acceso a los medios de Puerto Rico para las pequeñas y medianas empresas."
 ---
 
-{{< media-scene alt="Ilustración de formatos publicitarios en la calle y en pantalla" caption="Ejemplos de formatos; consulta disponibilidad por municipio, fechas y medio." >}}
+{{< concepta-hero >}}
 
 ## Empieza por la clientela a la que quieres llegar
 
@@ -32,5 +32,7 @@ Consulta manejo de redes sociales, pauta en Meta, Google y TikTok, producción d
 Indícanos los municipios, las fechas, el público y un rango de presupuesto. Confirmamos inventario, producción y condiciones con el proveedor antes de proponerte una pauta. Los formatos aquí descritos están sujetos a disponibilidad.
 
 Concepta forma parte de una red comercial que seguimos desarrollando. Si otro proveedor responde mejor a tu objetivo, te explicamos esa alternativa.
+
+{{< concepta-bio >}}
 
 {{< action to="/contact" topic="concepta" label="Solicita una propuesta de Concepta" >}}
