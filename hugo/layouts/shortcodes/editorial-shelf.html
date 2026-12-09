@@ -1,0 +1,8 @@
+{{ $es := eq site.Language.Lang "es" }}
+{{ $items := slice (dict "brand" "valor" "name" "Valor" "section" (cond $es "Medios y negocios" "Media & business") "title" (cond $es "Siete décadas frente a la misma pantalla" "Seven decades in front of the same screen") "summary" (cond $es "Una mirada a la televisión en Puerto Rico y al lugar que ha ocupado en nuestra vida cotidiana." "A look at Puerto Rican television and the role it has played in everyday life.") "url" "https://valorpr.wordpress.com/2026/06/12/siete-decadas-frente-a-la-misma-pantalla/") (dict "brand" "agaynda" "name" "Agaynda" "section" (cond $es "Cine y cultura" "Film & culture") "title" (cond $es "Cannes 2024: Xavier Dolan y Lucas Dhont presidirán jurado" "Cannes 2024: Xavier Dolan and Lucas Dhont chair juries") "summary" (cond $es "Dos cineastas queer y su papel en uno de los festivales de cine más reconocidos." "Two queer filmmakers and their roles at one of cinema’s best-known festivals.") "url" "https://agaynda.wordpress.com/2024/03/10/cannes-2024-xavier-dolan-y-lucas-dhont-presidiran-jurado/") }}
+<div class="g-shelf">
+{{ range $items }}{{ if or (not ($.Get 0)) (eq ($.Get 0) .brand) }}
+<article class="g-clipping {{ .brand }}"><div class="g-cover">
+<img src="/visuals/{{ .brand }}.webp" width="2048" height="682" alt="{{ .name }}" loading="lazy"><span>{{ .section }}</span>
+<h3><a href="{{ .url }}">{{ .title }}</a></h3></div><div class="g-clip-text"><p>{{ .summary }}</p><a href="{{ .url }}">{{ if $es }}Leer artículo{{ else }}Read the article{{ end }}<span class="sr-only"> · {{ .name }}</span></a></div></article>{{ end }}{{ end }}
+</div>

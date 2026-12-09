@@ -12,6 +12,10 @@ directory: [{"to":"/valor","title":"Valor","text":"For entrepreneurs, executives
 
 {{< directory >}}
 
+## A look at what we publish
+
+{{< editorial-shelf >}}
+
 <section class="g-feature">
 
 <p class="kicker">Advertising and collaborations</p>

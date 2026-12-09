@@ -12,6 +12,10 @@ directory: [{"to":"/valor","title":"Valor","text":"Para quienes emprenden, dirig
 
 {{< directory >}}
 
+## Una muestra de lo que publicamos
+
+{{< editorial-shelf >}}
+
 <section class="g-feature">
 
 <p class="kicker">Publicidad y colaboraciones</p>

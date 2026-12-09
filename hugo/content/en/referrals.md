@@ -1,12 +1,12 @@
 ---
-title: "Commercial funding referral"
-description: "Already looking for the One Park Financial referral? You can continue directly with the provider."
+title: "Financing for your business"
+description: "Explore financing for inventory, equipment, advertising and other business expenses."
 translationKey: "referrals"
 robots: "noindex, follow"
 excludeFromSearch: true
-lead: "Already looking for the One Park Financial referral? You can continue directly with the provider."
+lead: "If your business needs extra cash for inventory, equipment or day-to-day expenses, you can explore financing options. You can also use the funds for an advertising campaign."
 ---
 
-This is a separate referral, not a Glezper advertising service. The provider reviews eligibility, terms and any documentation. Please do not send financial statements through the Glezper contact form.
+The financing provider decides whether your business qualifies and what terms are available. If asked for bank statements or other documents, send them directly to the provider, not through the Glezper contact form.
 
 {{< funding-link >}}

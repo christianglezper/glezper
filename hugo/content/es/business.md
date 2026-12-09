@@ -23,8 +23,10 @@ Trabajamos visibilidad, mensajes, lanzamientos, estrategia publicitaria y espaci
 
 <section class="g-note">
 
-### ¿Buscas un referido comercial anterior?
+### ¿Necesitas capital para tu negocio?
 
-El [enlace de referido para financiamiento]({{< relref "/referrals" >}}) sigue disponible por separado.
+Los negocios que cualifiquen pueden explorar financiamiento para inventario, equipo, publicidad y otros gastos.
+
+{{< action to="/referrals" label="Conoce las opciones de financiamiento" alt="1" >}}
 
 </section>

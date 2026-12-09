@@ -8,6 +8,10 @@ lead: "Dos medios digitales puertorriqueños con públicos distintos. Explora su
 
 {{< directory >}}
 
+## Una muestra de lo que publicamos
+
+{{< editorial-shelf >}}
+
 **Si vienes a leer:** selecciona una cabecera para conocer su cobertura y visitar su sitio. **Si representas una marca o agencia:** empecemos por la audiencia, no por una cifra combinada. Podemos conversar sobre una sola publicación o una propuesta que respete la identidad de ambas.
 
 {{< action to="/advertise" label="Colabora con las publicaciones" >}}
