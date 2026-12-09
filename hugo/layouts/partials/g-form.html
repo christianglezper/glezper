@@ -1,0 +1,19 @@
+{{ $es := eq site.Language.Lang "es" }}{{ $m := eq site.Params.brand "publisher" }}
+{{ $topics := cond $m (slice "publisher" "valor" "agaynda" "sponsorship" "other") (slice "business" "agency" "strategy" "copy" "mba" "inventory" "regional" "quote" "proposal" "concepta" "other") }}
+{{ $labels := cond $es (dict "business" "Mi negocio" "agency" "Información para mi agencia" "strategy" "Plan de comunicaciones" "copy" "Redacción o contenido" "mba" "Consulta de medios (MBA)" "inventory" "Opciones de pauta" "regional" "Inventario regional" "quote" "Cotización" "proposal" "Propuesta" "concepta" "Glezper × Concepta" "publisher" "Kit de medios o propuesta" "valor" "Valor" "agaynda" "Agaynda" "sponsorship" "Auspicio o contenido de marca" "other" "Otra consulta") (dict "business" "My business" "agency" "Media information for my agency" "strategy" "Communications plan" "copy" "Copywriting or content" "mba" "Media consultation (MBA)" "inventory" "Advertising options" "regional" "Regional inventory" "quote" "Quotation" "proposal" "Proposal" "concepta" "Glezper × Concepta" "publisher" "Media kit or proposal" "valor" "Valor" "agaynda" "Agaynda" "sponsorship" "Sponsorship or branded content" "other" "Other inquiry") }}
+<section class="g-form" id="contact-form" aria-labelledby="form-title">
+<h2 id="form-title">{{ if $m }}{{ if $es }}Hablemos de tu colaboración{{ else }}Tell us about the collaboration{{ end }}{{ else }}{{ if $es }}Cuéntanos lo esencial{{ else }}Share the essentials{{ end }}{{ end }}</h2>
+<p>{{ if $es }}Los campos con * son obligatorios. No incluyas información financiera ni documentos privados.{{ else }}Fields marked * are required. Please don’t include financial information or private documents.{{ end }}</p>
+<form method="post" accept-charset="UTF-8" action="{{ site.Params.inquiryEndpoint }}">
+<input type="hidden" name="site" value="{{ site.Params.brand }}"><input type="hidden" name="lang" value="{{ site.Language.Lang }}">
+<label class="g-trap" aria-hidden="true">Website <input name="website_check" tabindex="-1" autocomplete="off"></label>
+<div class="g-fields">
+<label>{{ if $es }}Nombre{{ else }}Name{{ end }} *<input name="name" autocomplete="name" maxlength="100" required></label>
+<label>{{ if $es }}Correo electrónico{{ else }}Email address{{ end }} *<input name="email" type="email" autocomplete="email" maxlength="180" required></label>
+<label>{{ if $es }}Negocio u organización{{ else }}Business or organization{{ end }}<input name="organization" autocomplete="organization" maxlength="140"></label>
+<label>{{ if $es }}Tema de la consulta{{ else }}Inquiry topic{{ end }} *<select name="topic" required><option value="">{{ if $es }}Selecciona un tema{{ else }}Choose a topic{{ end }}</option>{{ range $topics }}<option value="{{ . }}">{{ index $labels . }}</option>{{ end }}</select></label>
+<label class="g-full">{{ if $es }}¿Qué quisieras lograr?{{ else }}What would you like to achieve?{{ end }} *<textarea name="message" rows="5" minlength="5" maxlength="2000" required></textarea></label></div>
+<label class="g-consent"><input type="checkbox" required name="consent" value="yes"> <span>{{ if $es }}Autorizo a {{ site.Title }} a utilizar estos datos para contestar mi consulta.{{ else }}I agree that {{ site.Title }} may use these details to respond to my inquiry.{{ end }}</span></label>
+<button class="g-btn" type="submit">{{ if $es }}Enviar consulta{{ else }}Send inquiry{{ end }}</button>
+</form><p class="g-email">{{ if $es }}¿Prefieres escribir directamente?{{ else }}Prefer email?{{ end }} <a href="mailto:{{ site.Params.contactEmail }}?subject={{ if $m }}Glezper%20Media{{ else }}Glezper%20360{{ end }}">{{ site.Params.contactEmail }}</a></p></section>
+{{ $script := resources.Get "js/contact-form.js" | minify | fingerprint }}<script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>

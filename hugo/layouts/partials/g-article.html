@@ -1,0 +1,5 @@
+{{ $m := eq site.Params.brand "publisher" }}<article class="g-site g-story {{ if $m }}press{{ end }}">
+<header class="g-story-head"><p class="kicker">{{ .Params.eyebrow | default site.Title }}</p>
+{{ with .Params.masthead }}<img class="g-inner-logo" src="/visuals/{{ . }}.webp" alt="" width="2048" height="682">{{ end }}
+<h1>{{ .Title }}</h1>{{ with .Params.lead }}<p class="g-lead">{{ . }}</p>{{ end }}</header>
+<div class="g-body">{{ .Content }}</div></article>

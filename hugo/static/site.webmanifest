@@ -1,0 +1,16 @@
+{
+  "name": "Glezper 360°",
+  "short_name": "Glezper 360°",
+  "description": "Integrated communications and media consulting in Puerto Rico.",
+  "icons": [
+    {
+      "src": "/visuals/monogram.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "theme_color": "#272820",
+  "background_color": "#faf8f3",
+  "display": "browser",
+  "start_url": "/"
+}

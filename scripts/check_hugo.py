@@ -1,67 +1,70 @@
-"""Validate the built corporate site using Python's standard library."""
+"""Check both released Hugo trees, with no external dependencies or email traffic."""
+import sys, json, re, os, subprocess, tempfile
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlparse, unquote, urljoin
-import sys
-
-root = Path(sys.argv[1] if len(sys.argv) > 1 else 'hugo/public')
+from urllib.parse import urlsplit, urljoin, unquote
+from xml.etree import ElementTree as ET
 
 class Page(HTMLParser):
     def __init__(self, text):
-        super().__init__()
-        self.links = []
-        self.assets = []
-        self.h1s = 0
-        self.alternates = {}
-        self.canonical = None
-        self.feed(text)
-    def handle_starttag(self, tag, attrs):
-        a = dict(attrs)
-        if tag == 'h1': self.h1s += 1
-        if tag == 'a' and a.get('href'): self.links.append(a['href'])
-        if tag in ('img', 'script') and a.get('src'): self.assets.append(a['src'])
-        if tag == 'link':
-            if a.get('rel') == 'canonical': self.canonical = a['href']
-            if a.get('hreflang'): self.alternates[a['hreflang']] = a['href']
-            if a.get('rel') == 'stylesheet': self.assets.append(a['href'])
+        super().__init__(convert_charrefs=True)
+        self.tags=[];self.feed(text)
+    def handle_starttag(self,t,a): self.tags.append((t,dict(a)))
+    def select(self,t,**kw): return [v for tag,v in self.tags if tag==t and all(v.get(k)==x for k,x in kw.items())]
 
-routes = ['', '360/', 'media/', 'business/', 'contact/', 'thanks/']
-for lang in ['', 'es/']:
-    for route in routes:
-        path = lang + route
-        file = root / path / 'index.html'
-        assert file.exists(), f'Missing page: {path}'
-        text = file.read_text()
-        page = Page(text)
-        assert page.h1s == 1, f'{path}: expected one h1, got {page.h1s}'
-        assert 'en-US' in page.alternates and 'es-PR' in page.alternates, f'{path}: missing language alternates'
-        assert urlparse(page.alternates['en-US']).path == '/' + route
-        assert urlparse(page.alternates['es-PR']).path == '/es/' + route
-        assert page.canonical == 'https://glezper.com/' + path, f'{path}: wrong canonical'
-        assert 'Powered by Publii' not in text and 'BIU' not in text
-        assert 'data:image' not in text
-        assert '787-377-9522' not in text and '17873779522' not in text, f'{path}: private phone exposed'
-        assert '↗' not in text and '→' not in text and '➡' not in text, f'{path}: text arrow instead of SVG'
-        for link in page.links + page.assets:
-            u = urlparse(urljoin('https://glezper.com/' + path, link))
-            if u.scheme not in ('http', 'https') or u.netloc != 'glezper.com': continue
-            local = root / unquote(u.path).lstrip('/')
-            assert local.is_file() or (local / 'index.html').is_file(), f'{path}: broken local link {link}'
-        print(f'PASS /{path}: canonical, paired translation, assets, links, one heading')
-
-for legacy in ['glezper-360deg.html', 'glezper-media.html', 'glezper-business.html', 'hecho-para-quienes-hacen-negocios.html']:
-    assert (root / legacy).is_file(), f'Missing legacy alias: {legacy}'
-assert (root / 'CNAME').read_text().strip() == 'glezper.com'
-for lang in ['', 'es/']:
-    text = (root / lang / 'business/index.html').read_text()
-    assert 'data-delivery-enabled=false' in text or 'data-delivery-enabled="false"' in text
-    assert 'action=#business-inquiry' in text or 'action="#business-inquiry"' in text
-    assert '001QP00001dUhWtYAK' in text, 'Preserve the OPF referral button'
-    assert 'type=file' not in text and 'type="file"' not in text, 'Document portal not yet configured'
-    for field in ['interest_financing', 'interest_pos', 'interest_automation', 'monthly_revenue', 'pos_goal', 'automation_process', 'contact_consent', '_honey']:
-        assert f'name={field}' in text or f'name="{field}"' in text, f'Missing field {field}'
-    assert 'https://glezper.com/' + lang + 'thanks/' in text
-    assert '_captcha' not in text, 'Keep provider CAPTCHA enabled'
-for file in root.glob('**/*.json'):
-    assert '787-377-9522' not in file.read_text(), f'Private phone in {file}'
-print('PASS legacy aliases, privacy, provider-neutral intake and email form configuration')
+if len(sys.argv)==2:  # Existing GitHub review workflow passes only its corporate output.
+    with tempfile.TemporaryDirectory(prefix="glezper-publisher-review-") as out:
+        subprocess.run([os.environ.get("HUGO","hugo"),"--source",str(Path(__file__).resolve().parents[1]/"hugo"),"--config","publisher.toml","--minify","--destination",out],check=True)
+        subprocess.run([sys.executable,__file__,sys.argv[1],out],check=True)
+    raise SystemExit
+corp,press=map(Path,sys.argv[1:3])
+sites={"glezper.com":corp,"media.glezper.com":press}
+routes=[["","services","services/strategy","services/copywriting","services/media-planning","services/advertising","concepta","business","agencies","about","contact","thanks","referrals"],["","publications","valor","agaynda","advertise","about","contact","thanks"]]
+checks=0
+def assert_link(url,base):
+    u=urlsplit(urljoin(base,url))
+    if u.hostname not in sites: return
+    if u.path=="/api/inquiries": return
+    root=sites[u.hostname]
+    path=root/unquote(u.path).lstrip("/")
+    if path.is_dir():path=path/"index.html"
+    assert path.is_file(),(base,url,"not built")
+    if u.fragment and path.suffix==".html":
+        doc=Page(path.read_text());assert any(v.get("id")==unquote(u.fragment) for t,v in doc.tags),(base,url,"missing fragment")
+for idx,(host,root) in enumerate(sites.items()):
+    for lang in ("","es/"):
+        for route in routes[idx]:
+            rel=lang+(route+"/" if route else "")
+            s=(root/rel/"index.html").read_text(); p=Page(s)
+            base="https://"+host+"/"+rel
+            assert len(p.select("h1"))==1,base
+            assert [v["href"] for v in p.select("link",rel="canonical")]==[base],base
+            for locale,prefix in (("en-US",""),("es-PR","es/")):
+                assert p.select("link",hreflang=locale)[0]["href"]=="https://"+host+"/"+prefix+(route+"/" if route else ""),base
+            assert p.select("meta",property="og:url")[0]["content"]==base,base
+            for k in ("title","description","image"):
+                assert p.select("meta",property="og:"+k)[0]["content"],base
+                assert p.select("meta",name="twitter:"+k)[0]["content"],base
+            assert len(p.select("meta",name="description")[0]["content"])>25,base
+            for t,v in p.tags:
+                if t in ("link","a") and v.get("href"): assert_link(v["href"],base)
+                if t in ("script","img") and v.get("src"): assert_link(v["src"],base)
+                if t=="img": assert "alt" in v,base
+            if route=="contact":
+                form=p.select("form",method="post"); assert len(form)==1 and form[0]["action"]=="https://media.glezper.com/api/inquiries",base
+                assert not p.select("button",type="submit")[0].get("disabled"),base
+                assert p.select("textarea",name="message") and p.select("input",name="consent"),base
+            if not(idx==0 and route=="about"):
+                assert not re.search(r'public relations|relaciones p[uú]blicas',s,re.I),base
+            assert not re.search(r'mediavision|1,750|1.750|1750 consulting|three practices|tres pr[aá]cticas',s,re.I),base
+            checks+=1
+        index=json.loads((root/lang/"index.json").read_text())
+        assert index and not any("Mediavision" in str(r) for r in index)
+        assert not any(r.get("permalink","").startswith("/publisher-dist/") for r in index)
+    for f in root.rglob("*.xml"):ET.parse(f)
+    assert not list(root.rglob("*.pdf"))
+assert (corp/"CNAME").read_text().strip()=="glezper.com"
+for legacy,target in {"360/":"https://glezper.com/services/","es/360/":"https://glezper.com/es/services/","media/":"https://media.glezper.com/","es/media/":"https://media.glezper.com/es/","glezper-360deg.html":"https://glezper.com/services/","glezper-media.html":"https://media.glezper.com/","glezper-business.html":"https://glezper.com/business/","hecho-para-quienes-hacen-negocios.html":"https://glezper.com/es/"}.items():
+    f=corp/(legacy+"index.html" if legacy.endswith("/") else legacy)
+    p=Page(f.read_text());assert p.select("link",rel="canonical")[0]["href"]==target,(legacy,target)
+print(f"PASS: {checks} English/Spanish destinations, metadata, alternates, forms, internal links/assets, anchors, XML, aliases and public-content guardrails.")

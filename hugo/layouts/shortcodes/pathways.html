@@ -1,0 +1,1 @@
+<div class="g-paths">{{ range .Page.Params.pathways }}{{ $p := $.Page.Site.GetPage .to }}<article><p class="kicker">{{ .label }}</p><h3>{{ .title }}</h3><p>{{ .text }}</p><a href="{{ $p.RelPermalink }}">{{ .cta }}</a></article>{{ end }}</div>

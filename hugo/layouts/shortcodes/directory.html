@@ -1,0 +1,1 @@
+<div class="g-directory">{{ range .Page.Params.directory }}{{ $p := $.Page.Site.GetPage .to }}{{ if not $p }}{{ errorf "Missing directory target %s" .to }}{{ end }}<article><h3><a href="{{ $p.RelPermalink }}">{{ .title | default $p.Title }}</a></h3><p>{{ .text }}</p></article>{{ end }}</div>

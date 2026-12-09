@@ -1,0 +1,133 @@
+baseURL = 'https://media.glezper.com/'
+theme = 'blowfish'
+defaultContentLanguage = 'en'
+defaultContentLanguageInSubdir = false
+enableRobotsTXT = true
+disableKinds = ['taxonomy', 'term']
+buildDrafts = false
+buildFuture = false
+[outputs]
+  home = ['HTML','RSS','JSON']
+[languages.en]
+  locale = 'en-US'
+  label = 'English'
+  weight = 1
+  title = 'Glezper Media'
+  contentDir = 'publications/en'
+  [languages.en.params]
+    displayName = 'EN'
+    isoCode = 'en'
+    description = 'The Puerto Rican publisher of Valor and Agaynda. Discover our publications and commercial collaborations.'
+  [[languages.en.menus.main]]
+    name = 'Home'
+    pageRef = '/'
+    weight = 10
+  [[languages.en.menus.main]]
+    name = 'Publications'
+    pageRef = '/publications'
+    weight = 20
+  [[languages.en.menus.main]]
+    name = 'Valor'
+    pageRef = '/valor'
+    weight = 30
+  [[languages.en.menus.main]]
+    name = 'Agaynda'
+    pageRef = '/agaynda'
+    weight = 40
+  [[languages.en.menus.main]]
+    name = 'Advertise'
+    pageRef = '/advertise'
+    weight = 50
+  [[languages.en.menus.main]]
+    name = 'About'
+    pageRef = '/about'
+    weight = 60
+  [[languages.en.menus.main]]
+    name = 'Contact'
+    pageRef = '/contact'
+    weight = 70
+[languages.es]
+  locale = 'es-PR'
+  label = 'Español'
+  weight = 2
+  title = 'Glezper Media'
+  contentDir = 'publications/es'
+  [languages.es.params]
+    displayName = 'ES'
+    isoCode = 'es-PR'
+    description = 'La casa editorial puertorriqueña de Valor y Agaynda. Publicaciones, colaboraciones y oportunidades para anunciantes.'
+  [[languages.es.menus.main]]
+    name = 'Inicio'
+    pageRef = '/'
+    weight = 10
+  [[languages.es.menus.main]]
+    name = 'Publicaciones'
+    pageRef = '/publications'
+    weight = 20
+  [[languages.es.menus.main]]
+    name = 'Valor'
+    pageRef = '/valor'
+    weight = 30
+  [[languages.es.menus.main]]
+    name = 'Agaynda'
+    pageRef = '/agaynda'
+    weight = 40
+  [[languages.es.menus.main]]
+    name = 'Anúnciate'
+    pageRef = '/advertise'
+    weight = 50
+  [[languages.es.menus.main]]
+    name = 'Quiénes somos'
+    pageRef = '/about'
+    weight = 60
+  [[languages.es.menus.main]]
+    name = 'Contacto'
+    pageRef = '/contact'
+    weight = 70
+[params]
+  brand = 'publisher'
+  contactEmail = 'christianglezper@gmail.com'
+  inquiryEndpoint = 'https://media.glezper.com/api/inquiries'
+  images = ['/visuals/glezper-gold.png']
+  colorScheme = 'avocado'
+  defaultAppearance = 'light'
+  autoSwitchAppearance = false
+  disableTextInHeader = true
+  enableSearch = true
+  enableCodeCopy = false
+
+  [params.header]
+    layout = 'basic'
+  [params.homepage]
+    layout = 'custom'
+    showRecent = false
+  [params.footer]
+    showMenu = false
+    showCopyright = false
+    showThemeAttribution = false
+    showAppearanceSwitcher = true
+    showScrollToTop = true
+  [params.article]
+    showDate = false
+    showAuthor = false
+    showReadingTime = false
+    showWordCount = false
+    showPagination = false
+    showTaxonomies = false
+    showTableOfContents = false
+    showBreadcrumbs = false
+[markup.goldmark.renderer]
+  unsafe = true
+[markup.goldmark.parser.attribute]
+  block = true
+[markup.highlight]
+  noClasses = false
+[[module.mounts]]
+  source = 'publisher-static'
+  target = 'static'
+[[module.mounts]]
+  source = 'assets'
+  target = 'assets'
+[[module.mounts]]
+  source = '../media/website/glezper_gold_wordmark.png'
+  target = 'static/visuals/glezper-gold.png'
